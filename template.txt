@@ -1,15 +1,12 @@
 ﻿Niraj Panchal
-nirajpanchal247@gmail.com | {CONTACT}
+<name> | {CONTACT}
 
 Dear Hiring Manager,
 
-I am writing to express my interest in the {ROLE} position. With over four years of experience building full-stack applications and integrating AI/ML solutions—including roles at innovative companies like JazzX, Kelp, and Clear – I bring a unique blend of front-end, back-end, and cloud expertise. I am particularly excited about the opportunity to join an innovative product team where I can leverage my skills in moderd technologies alongside AI frameworks.
+I'm writing this to .... 
+all your content
 
-In my most recent role as a Venue IT Engineer at Legends, I built networking strategy and payment pipeline. I designed and implemented user-facing features in React and developed scalable backend services on AWS with Node.js and PostgreSQL. I also integrated machine learning models to streamline loan processing and deployed containerized microservices using Docker and Kubernetes. This production-grade system significantly improved efficiency and reliability in mortgage processing for end users.
-
-Earlier, as a Software Engineer at Expertrons, I helped develop an AI agent builder platform. I created an intuitive low-code UI (using React) for designing custom AI workflows and built a scalable backend in Node.js to support real-time and huge data flows. Prior to that, at Camp K12, I built high-scale identity verification web and mobile applications, integrating facial recognition (using TensorFlow/PyTorch) and secure backend APIs to support millions of daily verifications. In each role, I focused on delivering robust, scalable solutions that met both user needs and business goals.
-
-I thrive in environments where cutting-edge technology meets real-world challenges. My track record of delivering scalable, production-grade systems and my passion for AI-driven innovation make me eager to contribute to a forward-thinking team. Thank you for considering my application. I look forward to the opportunity to discuss how my experience and skills can help drive success for your company.
+{ROLE}, {POSITION}, {LOCATION}
 
 Sincerely,
-Niraj Panchal
+<name>
