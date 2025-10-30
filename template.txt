@@ -1,5 +1,5 @@
 ﻿Niraj Panchal
-<name> | {CONTACT}
+<name> | {CONTACT} | {EMAIL}
 
 Dear Hiring Manager,
 

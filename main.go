@@ -30,10 +30,10 @@ func main() {
 
 	if *location == "t" {
 		*location = "Toronto, ON, Canada"
-		*number = "+16477133450"
+		*number = os.Getenv("CONTACT_CANADA")
 	} else {
 		*location = "Mumbai, MH, India"
-		*number = "+917738703450"
+		*number = os.Getenv("CONTACT")
 	}
 
 	date := time.Now().Format("January 2, 2006")
@@ -44,8 +44,9 @@ func main() {
 	text = strings.ReplaceAll(text, "{LOCATION}", *location)
 	text = strings.ReplaceAll(text, "{CONTACT}", *number)
 	text = strings.ReplaceAll(text, "{DATE}", date)
+	text = strings.ReplaceAll(text, "{EMAIL}", os.Getenv("EMAIL"))
 
-	path := "/Users/nirajpanchal/Documents/Resume/Cover Letter/"
+	path := os.Getenv("OUTPUT_PATH")
 
 	// Determine output path
 	outputFile := *output

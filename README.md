@@ -1,6 +1,6 @@
 # Cover letter generator
 
-This simple programm lets you generate cover letter for various job applications allowing you to modify company name, position, location and date.
+This simple program lets you generate cover letter for various job applications allowing you to modify company name, position, location and date.
 
 ## Prerequisites
 
@@ -27,11 +27,42 @@ Edit `template.txt` as per your cover letter content and replace dynamic values 
 
 ### Parameters
 
-- r = ROLE
-- c = COMPANY
-- l = LOCATION
-- n = CONTACT
-- d = DATE (Optional, default: today's date)
-- o = OUTPUT FILE PATH (Optional)
+- `r` = ROLE
+- `c` = COMPANY
+- `l` = LOCATION
+- `n` = CONTACT
+- `d` = DATE (Optional, default: today's date)
+- `o` = OUTPUT FILE PATH (Optional)
+
+`mv sample.env .env`
 
 `make cover c="COMPANY_NAME" r="ROLE/POSITION l="LOCATION" n="NUMBER/CONTACT" o="OUTPUT FILE PATH"`
+
+## To make it accessible from anywhere on your terminal.
+
+```
+cd ~
+mkdir scripts
+touch cover-gen #[cover-gen] can be named anything you wish to set command name
+nano cover-gen
+```
+
+paste the following into cover-gen
+
+```
+#!/bin/bash
+cd <project-file-path>
+make cover "$@"
+```
+
+paste the following in `~/.zshrc` or `~/.bashrc`
+
+```
+export PATH="$HOME/scripts:$PATH"
+```
+
+Now in your terminal run the following command without `cd` into project folder.
+
+```
+cover-gen c="COMPANY_NAME" r="ROLE/POSITION l="LOCATION" n="NUMBER/CONTACT" o="OUTPUT FILE PATH"
+```
