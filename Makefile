@@ -7,6 +7,7 @@ GO     ?= go
 c ?=
 r ?=
 l ?=
+o ?=
 
 .PHONY: all build run cover clean
 
@@ -19,7 +20,8 @@ run: build
 
 cover:
 	@echo "Generating cover letter."
-	$(GO) run $(MAIN) -c "$(c)" -r "$(r)" -l "$(l)"
+	$(GO) run $(MAIN) -c "$(c)" -r "$(r)" -l "$(l)" -o "$(o)"
 
 clean:
-	-rm -f $(BINARY)
+	@clear
+	@-rm -f $(BINARY)

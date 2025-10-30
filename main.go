@@ -9,11 +9,16 @@ import (
 	"strings"
 	"time"
 
+	"github.com/joho/godotenv"
 	"github.com/jung-kurt/gofpdf"
 )
 
 func main() {
 	// Define flags
+	err := godotenv.Load()
+	if err != nil {
+		log.Println("⚠️  No .env file found, proceeding with system environment variables")
+	}
 	company := flag.String("c", "Hiring Manager", "Company name")
 	role := flag.String("r", "Software Engineer", "Role/Designation")
 	location := flag.String("l", "Remote", "Location")
@@ -46,13 +51,19 @@ func main() {
 	text = strings.ReplaceAll(text, "{DATE}", date)
 	text = strings.ReplaceAll(text, "{EMAIL}", os.Getenv("EMAIL"))
 
-	path := os.Getenv("OUTPUT_PATH")
+	homeDir, err := os.UserHomeDir()
+	if err != nil {
+		log.Fatalf("❌ Failed to get user home directory: %v", err)
+	}
+
+	path := filepath.Join(homeDir, os.Getenv("OUTPUT_PATH"))
 
 	// Determine output path
 	outputFile := *output
 	if outputFile == "" {
 		safeRole := strings.ReplaceAll(*role, " ", "_")
-		outputFile = fmt.Sprintf(path+"Cover_letter_%s.pdf", safeRole)
+		safeRole = strings.ReplaceAll(safeRole, "/", "_")
+		outputFile = fmt.Sprintf(path+"/%s.pdf", safeRole)
 	}
 
 	// Ensure output directory exists
@@ -60,7 +71,8 @@ func main() {
 
 	// Generate PDF
 	createPDF(text, outputFile)
-	fmt.Printf("✅ Cover letter generated")
+	fmt.Println(path)
+	fmt.Printf("✅ Cover letter generated \n")
 }
 
 func createPDF(content, outputFile string) {
